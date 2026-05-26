@@ -38,3 +38,7 @@ This `PUT`s the commands array to Discord. Global commands take up to an hour to
 ## Verify
 
 In the configured server, type `/acme` — Discord's autocomplete should show `run`, `status`, `list`. Run `/acme list` to confirm round-trip.
+
+## Per-guild command registration (TODO)
+
+The current `scripts/register-commands.ts` only registers globally. Add a `--guild <id>` mode that targets `applications/{app_id}/guilds/{guild_id}/commands` for faster dev iteration (no 1-hour propagation).
