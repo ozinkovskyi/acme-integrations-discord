@@ -1,0 +1,42 @@
+# Discord application configuration. Mirror this in the Discord Developer Portal.
+# Use scripts/register-commands.ts to push the commands array to Discord.
+name: Acme Workflow
+description: Trigger Acme workflows and receive run notifications.
+flags:
+  - GATEWAY_GUILD_MEMBERS
+intents:
+  - Guilds
+  - GuildMessages
+  - DirectMessages
+commands:
+  - name: acme
+    description: Acme workflow operations
+    options:
+      - name: run
+        description: Trigger a workflow
+        type: 1  # subcommand
+        options:
+          - name: workflow_id
+            description: Workflow id to trigger (e.g. wf_lint_check)
+            type: 3  # string
+            required: true
+          - name: input
+            description: JSON input (optional)
+            type: 3
+            required: false
+      - name: status
+        description: Get run status
+        type: 1
+        options:
+          - name: run_id
+            description: Run id
+            type: 3
+            required: true
+      - name: list
+        description: List recent runs
+        type: 1
+        options:
+          - name: workflow_id
+            description: Filter by workflow id
+            type: 3
+            required: false

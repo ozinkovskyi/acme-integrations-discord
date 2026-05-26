@@ -1,0 +1,11 @@
+# Maps workflow-id pattern → Discord channel id. First match wins.
+# Reload requires process restart.
+routes:
+  - pattern: "wf_deploy_*"
+    channel_id: "1234567890123456789"  # #deployments
+
+  - pattern: "wf_security_*"
+    channel_id: "1234567890123456790"  # #security-ops
+
+  - pattern: "*"
+    channel_id: "1234567890123456791"  # #acme-runs (fallback)
