@@ -1,6 +1,6 @@
 {
   "name": "acme-integrations-discord",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Discord bot integration for the Acme Workflow platform",
   "type": "module",
   "private": true,
